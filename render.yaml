@@ -1,0 +1,8 @@
+# Blueprint Render : un seul service web (Docker), offre gratuite.
+services:
+  - type: web
+    name: high-et-fines-herbes
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true

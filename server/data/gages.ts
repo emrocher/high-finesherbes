@@ -1,0 +1,92 @@
+/**
+ * ✏️ GAGES — utilisés en mode « sans conso » à la place des cases fumette,
+ * et pour la case « Donne un gage ».
+ */
+export const GAGES: string[] = [
+  'Parle avec l’accent de ton choix jusqu’à ton prochain tour.',
+  'Imite un animal choisi par la personne à ta gauche pendant 15 secondes.',
+  'Raconte ta pire honte (version soft acceptée).',
+  'Fais une déclaration d’amour passionnée à un objet de la pièce.',
+  'Envoie un emoji au hasard à la 5ᵉ personne de tes messages récents.',
+  'Fais le tour de la table en démarche de mannequin.',
+  'Fais 10 squats pendant que les autres comptent.',
+  'Mime le menu d’un fast-food, les autres devinent ce que tu commandes.',
+  'Danse 20 secondes sans musique, avec conviction.',
+  'Laisse le groupe choisir ta photo de profil pour 10 minutes.',
+  'Récite les jours de la semaine à l’envers, vite.',
+  'Fais un compliment ultra précis à chaque joueur.',
+  'Mange un truc sans les mains (snack fourni par le groupe).',
+  'Imite un·e autre joueur·se jusqu’à ce que quelqu’un devine qui.',
+  'Fais une pub de 20 secondes pour le verre posé devant toi.',
+  'Garde un glaçon (ou une cuillère) dans la main pendant un tour complet.',
+  'Parle uniquement en questions jusqu’à ton prochain tour.',
+  'Fais 15 secondes de gainage pendant que les autres te motivent.',
+  'Raconte une blague nulle. Si personne ne rit, raconte-en une autre.',
+  'Fais un selfie de groupe avec la grimace imposée par ton voisin.',
+  'Dis « tagada » à la fin de chacune de tes phrases jusqu’au prochain tour.',
+  'Mime ta routine du matin en 20 secondes.',
+  'Fais une imitation de ton ou ta prof préféré·e.',
+  'Échange un vêtement (accessoire, chaussette…) avec quelqu’un pendant 2 tours.',
+  'Lis le dernier message que tu as envoyé (si c’est OK pour toi).',
+  'Fais un discours de remerciement des Oscars de 20 secondes.',
+  'Fais le poirier, la roue ou un équivalent ridicule.',
+  'Fais un massage d’épaules de 30 secondes à la personne de ton choix.',
+  'Invente un cri de guerre pour le groupe et fais-le crier à tous.',
+  'Tiens-toi comme un flamant rose jusqu’au prochain lancer.',
+  'Bois un verre d’eau cul sec (l’hydratation, c’est la vie).',
+  'Raconte un rêve bizarre que tu as fait.',
+  'Fais la voix off d’un documentaire animalier sur le joueur suivant.',
+];
+
+/** Défis pour sortir de prison (validés par vote). */
+export const PRISON_DEFIS: string[] = [
+  'Fais 10 pompes (ou 20 sur les genoux) pour t’évader.',
+  'Fais rire quelqu’un en moins de 30 secondes, sans le toucher.',
+  'Cite 10 fruits en 20 secondes.',
+  'Tiens 30 secondes en chaise contre le mur.',
+  'Convaincs le groupe de te libérer avec une plaidoirie de 30 secondes.',
+  'Fais un tour de magie (même nul).',
+  'Tiens 30 secondes en gainage sans rigoler.',
+  'Cite 10 marques de voitures en 20 secondes.',
+  'Raconte une histoire de 30 secondes qui commence par « Un jour, un lama… ».',
+  'Cite 8 capitales européennes en 20 secondes.',
+  'Imite 3 célébrités différentes, le groupe doit en deviner au moins 2.',
+  'Dis l’alphabet à l’envers jusqu’à M sans te tromper.',
+  'Jongle avec 2 objets pendant 10 secondes.',
+  'Fais une danse de la victoire que tout le monde doit reproduire.',
+  'Trouve 5 mots qui riment avec « fumée » en 20 secondes.',
+];
+
+/** Défis "live" (mini-jeu Défi live) — à faire IRL, timer + vote. */
+export const LIVE_DEFIS: string[] = [
+  'Construis la plus haute tour possible avec les objets de la table.',
+  'Fais deviner un film en le racontant uniquement avec des bruitages.',
+  'Tiens une cuillère en équilibre sur ton nez pendant 10 secondes.',
+  'Raconte ta journée façon bande-annonce de film d’horreur.',
+  'Fais un origami (n’importe lequel) avec une feuille ou un ticket.',
+  'Trouve un objet rouge, un bleu et un vert dans la pièce et rapporte-les.',
+  'Fais un discours de président·e pour la légalisation des pizzas gratuites.',
+  'Invente et présente un nouveau sport en 45 secondes.',
+  'Dessine le groupe sur un bout de papier les yeux fermés.',
+  'Fais un TED Talk de 40 secondes sur un sujet donné par ton voisin.',
+  'Vends le téléphone de quelqu’un comme un télévendeur.',
+  'Reproduis une pose de statue célèbre, les autres devinent.',
+  'Raconte un conte de fées en remplaçant le héros par le joueur à ta droite.',
+  'Fais 3 imitations de bruits d’animaux, le groupe vote la plus réaliste.',
+  'Garde un sérieux absolu pendant que les autres te font rire 30 secondes.',
+  'Fais une prévision astrologique pour chaque joueur.',
+  'Fais le tour de la pièce en marchant comme un crabe.',
+  'Crée un slogan publicitaire pour cette soirée et fais-le répéter à tout le monde.',
+  'Mime un film célèbre sans un bruit, les autres devinent.',
+];
+
+/** Thèmes pour la case DJ. */
+export const DJ_PROMPTS: string[] = [
+  'Choisis la prochaine musique. Règle : un son qui fait voyager.',
+  'Choisis la prochaine musique. Règle : un banger des années 2000.',
+  'Choisis la prochaine musique. Règle : un son que personne ne connaît.',
+  'Choisis la prochaine musique. Règle : du reggae, obligatoirement.',
+  'Choisis la prochaine musique. Règle : un générique de dessin animé.',
+  'Choisis la prochaine musique. Règle : un son lo-fi bien planant.',
+  'Choisis la prochaine musique. Libre, mais tu dois la défendre 10 secondes.',
+];
