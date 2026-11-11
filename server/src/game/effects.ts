@@ -1,8 +1,9 @@
 /**
  * Effets des cases : appelé quand un pion s'arrête sur une case (après le dé).
- * Quand le joueur dont c'est le tour est déplacé par sa propre case (raccourci,
- * toboggan, trou noir, échange), il joue aussi la case d'arrivée (voir landAgain,
- * max 3 enchaînements). Les autres joueurs déplacés (tornade, aimant…) ne jouent pas.
+ * Quand le joueur dont c'est le tour est déplacé (en avant ou en arrière : raccourci,
+ * toboggan, trou noir, échange, tornade, aimant, abduction, mini-jeu), il joue aussi
+ * la case d'arrivée (voir landAgain, max 3 enchaînements). Les autres joueurs déplacés
+ * ne jouent pas leur case.
  */
 import { DJ_PROMPTS } from '../../data/gages.js';
 import { SATIVA_CARDS, type SativaCard } from '../../data/sativa.js';
@@ -173,10 +174,11 @@ export function applyTile(room: Room, p: Player, tile: Tile): void {
       return startMinigame(room, randomIndicaGame(room, true), null, 'collectif');
 
     case 'tornade': {
+      const from = p.position;
       for (const x of room.players) walk(room, x, -3);
       addLog(room, '🌀 Tornade ! Tout le monde recule de 3');
-      setPending(room, info(tile, p, 'Tornade !', 'Tout le monde recule de 3 cases. Accrochez vos bobs.'),
-        () => afterMoves(room, 0, () => endTurn(room)));
+      setPending(room, info(tile, p, 'Tornade !', 'Tout le monde recule de 3 cases. Accrochez vos bobs. Tu joues ta nouvelle case !'),
+        () => landAgain(room, p, 0, from));
       return;
     }
 
@@ -229,21 +231,23 @@ export function applyTile(room: Room, p: Player, tile: Tile): void {
 
     case 'trounoir': {
       const { target, badge } = redirect(room, p);
+      const from = target.position;
       const ms = jump(room, target, target.position - 10);
       addLog(room, `🕳️ ${name(target)} est aspiré·e par un trou noir (−10)`);
       return setPending(room, info(tile, target, 'Trou noir !', `${name(target)} recule de 10 cases.`, { badge }),
-        () => landAgain(room, target, ms));
+        () => landAgain(room, target, ms, from));
     }
 
     case 'raccourci':
     case 'toboggan': {
       const to = tile.to ?? tile.index;
+      const from = p.position;
       const ms = jump(room, p, to);
       const up = to > tile.index;
       addLog(room, `${t.emoji} ${name(p)} ${up ? 'prend un raccourci' : 'glisse sur un toboggan'} → case ${to}`);
       return setPending(room, info(tile, p, up ? 'Raccourci !' : 'Toboggan !',
         up ? `Tu files directement case ${to} 🚀 Et tu joues la case où tu atterris !` : `Wiiii… tu glisses jusqu’à la case ${to}. Et tu joues la case où tu atterris !`),
-        () => landAgain(room, p, ms));
+        () => landAgain(room, p, ms, from));
     }
 
     case 'miroir':
@@ -268,11 +272,12 @@ export function applyTile(room: Room, p: Player, tile: Tile): void {
     case 'aimant': {
       const leader = [...room.players].sort((a, b) => b.position - a.position)[0];
       const { target, badge } = redirect(room, leader);
+      const from = target.position;
       const ms = walk(room, target, -4);
       addLog(room, `🧲 L’aimant attire ${name(target)} en arrière (−4)`);
       return setPending(room, info(tile, p, 'Aimant',
         target.id === p.id ? 'C’est toi le premier… tu recules de 4 toi-même 🤭' : `${name(target)}, en tête, recule de 4 cases.`,
-        { badge }), () => afterMoves(room, ms, () => endTurn(room)));
+        { badge }), () => landAgain(room, target, ms, from));
     }
 
     case 'abduction': {
@@ -282,11 +287,12 @@ export function applyTile(room: Room, p: Player, tile: Tile): void {
       if (first.position === last.position) {
         return setPending(room, info(tile, p, 'Abduction ratée', 'Les aliens n’ont trouvé personne d’intéressant 👽'));
       }
+      const from = p.position;
       const ms = swapPlaces(room, first, last);
       addLog(room, `🛸 Abduction : ${name(first)} et ${name(last)} échangent leurs places`);
       return setPending(room, info(tile, p, 'Abduction !',
         `Les aliens échangent ${name(first)} (1ᵉʳ) et ${name(last)} (dernier).`),
-        () => afterMoves(room, ms, () => endTurn(room)));
+        () => landAgain(room, p, ms, from));
     }
 
     case 'escargot': {

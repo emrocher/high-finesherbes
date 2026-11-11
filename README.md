@@ -48,7 +48,7 @@ client/src/
 - Indica réussi : +2 cases ; raté : −1. 4:20 = mini-jeu collectif.
 - Profil Chill : cartes adoucies, 40 % des Sativa → mini-jeux. Vétéran : renforcé.
 - Mode « sans conso » (hôte) : toutes les cases fumette deviennent des gages.
-- Raccourci, toboggan, trou noir, échange : le joueur dont c'est le tour joue la case où il atterrit (3 enchaînements max). Les autres joueurs déplacés (tornade, aimant…) ne jouent pas leur case.
+- Dès que le joueur dont c'est le tour est déplacé, en avant comme en arrière (raccourci, toboggan, trou noir, échange, tornade, aimant, abduction, +2/−1 d'un mini-jeu), il joue la case où il atterrit (3 enchaînements max). Les autres joueurs déplacés ne jouent pas leur case.
 - Cartes au hasard à chaque nouvelle table. En revanche, les cartes et mini-jeux déjà faits restent sur le côté jusqu'à ce que tout le tas soit passé.
 - Intensité du plateau choisie par l'hôte (lobby ou fin de partie). Expert ++ : presque que du Sativa et des taffes, sauf le chemin Chill de l'embranchement.
 - Joueur déconnecté : 30 s pour revenir avant qu'on passe son tour ; l'hôte absent 20 s → transfert. Bouton « débloquer » pour l'hôte.

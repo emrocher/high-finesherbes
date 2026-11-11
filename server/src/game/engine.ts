@@ -410,14 +410,15 @@ function landOn(room: Room, playerId: string): void {
 const MAX_CHAIN = 3;
 
 /**
- * Après un déplacement secondaire du joueur dont c'est le tour (raccourci, toboggan,
- * trou noir, échange…) : il fait l'action de la case où il atterrit, pour ne pas
- * finir son tour sur rien. Sinon (ou si trop d'enchaînements), fin du tour.
+ * Après un déplacement secondaire du joueur dont c'est le tour, en avant comme en
+ * arrière (raccourci, toboggan, trou noir, échange, tornade, aimant, mini-jeu…) :
+ * il fait l'action de la case où il atterrit. `from` = sa case avant le déplacement :
+ * s'il n'a pas bougé, ou si ce n'est pas son tour, ou trop d'enchaînements → fin du tour.
  */
-export function landAgain(room: Room, p: Player, ms: number): void {
+export function landAgain(room: Room, p: Player, ms: number, from: number): void {
   afterMoves(room, ms, () => {
     const cur = room.currentPlayerId === p.id && p.connected;
-    if (!cur || p.position === 0 || room.chain >= MAX_CHAIN) return endTurn(room);
+    if (!cur || p.position === from || p.position === 0 || room.chain >= MAX_CHAIN) return endTurn(room);
     room.chain++;
     addLog(room, `➡️ ${name(p)} joue la case d’arrivée`);
     landOn(room, p.id);
@@ -540,9 +541,10 @@ export function choosePending(room: Room, playerId: string, id: string, chosenId
       gage: sober || undefined,
     });
   } else if (r.type === 'swap') {
+    const from = actor.position;
     const ms = swapPlaces(room, actor, chosen);
     addLog(room, `🔁 ${name(actor)} échange sa place avec ${name(chosen)}`);
-    landAgain(room, actor, ms);
+    landAgain(room, actor, ms, from);
   } else {
     endTurn(room);
   }

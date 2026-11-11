@@ -16,7 +16,7 @@ import { drawFrom, drawMany } from './bags.js';
 import { LIVE_DEFIS } from '../../data/gages.js';
 import type { MinigameAction, MinigamePurpose, MinigameResult, MinigameType } from '../shared/types.js';
 import {
-  GameError, addJoker, addLog, afterMoves, connectedPlayers, endTurn, getPlayer, name, sanitizeImage, walk,
+  GameError, addJoker, addLog, afterMoves, connectedPlayers, endTurn, getPlayer, landAgain, name, sanitizeImage, walk,
 } from './engine.js';
 import { clearTimer, schedule } from './hooks.js';
 import type { Minigame, Room } from './model.js';
@@ -126,6 +126,9 @@ function applyResult(room: Room, mg: Minigame) {
     }
     return endTurn(room);
   }
+  // Le joueur dont c'est le tour joue la case où le résultat l'a envoyé (en avant ou en arrière).
+  const cur = getPlayer(room, room.currentPlayerId);
+  const from = cur?.position ?? -1;
   let ms = 0;
   for (const [id, d] of Object.entries(r.deltas)) {
     const p = getPlayer(room, id);
@@ -135,6 +138,7 @@ function applyResult(room: Room, mg: Minigame) {
     const p = getPlayer(room, id);
     if (p && j) addJoker(p, j);
   }
+  if (cur) return landAgain(room, cur, ms, from);
   afterMoves(room, ms, () => endTurn(room));
 }
 
